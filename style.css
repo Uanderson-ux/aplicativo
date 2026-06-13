@@ -1,0 +1,478 @@
+/* ===================================================
+   DESIGN INSPIRADO NO PORTAL DE EDUCAÇÃO SICOOB
+   Cores primárias: #00a491 (teal), fundo branco e cinza claro
+   Fonte: Open Sans
+=================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+    /* Cores do Sicoob */
+    --bg-color: #f4f6f8;
+    --bg-section: #ffffff;
+    --text-main: #333333;
+    --text-light: #666666;
+    --text-muted: #888888;
+    --heading-color: #1a2b3c;
+    --primary-color: #00a491;
+    --primary-hover: #008575;
+    --primary-light: #e0f5f3;
+    --primary-dark: #007a6a;
+    --navbar-bg: #1a2b3c;
+    --accent-color: #f5a623;
+    --card-bg: #ffffff;
+    --border-color: #e0e6ed;
+    --font-main: 'Open Sans', sans-serif;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 8px;
+    --radius-full: 9999px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    line-height: 1.7;
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ========================
+   HEADER / NAVBAR (Estilo Sicoob)
+======================== */
+.blog-header {
+    background-color: var(--navbar-bg);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.blog-header .container {
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.logo::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.header-badge {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: background-color 0.2s;
+    letter-spacing: 0.02em;
+}
+
+.header-badge:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ========================
+   HERO BAND (faixa abaixo do header)
+======================== */
+.hero-band {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #007a6a 100%);
+    padding: 0.6rem 0;
+    text-align: center;
+}
+
+.hero-band p {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ========================
+   ARTICLE LAYOUT
+======================== */
+.blog-post {
+    padding: 3rem 0 4rem;
+}
+
+.post-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.category {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    background-color: var(--primary-light);
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(0, 164, 145, 0.2);
+}
+
+.post-title {
+    font-family: var(--font-main);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--heading-color);
+    margin-bottom: 1.25rem;
+}
+
+.post-meta {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.post-meta::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    background: var(--text-muted);
+    border-radius: 50%;
+}
+
+.post-image {
+    margin-bottom: 2.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background-color: var(--border-color);
+    border: 1px solid var(--border-color);
+}
+
+.post-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 460px;
+}
+
+/* ========================
+   CONTENT STYLING
+======================== */
+.post-content h2 {
+    font-family: var(--font-main);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    margin: 2.5rem 0 1.25rem;
+    line-height: 1.35;
+    padding-left: 1rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.post-content p {
+    margin-bottom: 1.4rem;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.lead {
+    font-size: 1.2rem;
+    color: var(--heading-color);
+    font-weight: 400;
+    line-height: 1.85;
+    margin-bottom: 2rem !important;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #f0fffe 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+blockquote {
+    font-family: var(--font-main);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary-color);
+    padding: 1.25rem 1.5rem;
+    margin: 2.5rem 0;
+    background: var(--primary-light);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    position: relative;
+}
+
+blockquote::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    opacity: 0.3;
+    position: absolute;
+    top: -0.5rem;
+    left: 0.75rem;
+    line-height: 1;
+    font-style: normal;
+}
+
+/* ========================
+   APP SHOWCASE (card de benefícios)
+======================== */
+.app-showcase {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem 2rem 2rem 2.5rem;
+    margin: 2.5rem 0;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+}
+
+.app-info h3 {
+    color: var(--heading-color);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.app-info h3::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.app-info ul {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.app-info li {
+    position: relative;
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    background-color: #fafcfc;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.975rem;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.app-info li:hover {
+    background-color: var(--primary-light);
+    border-color: rgba(0, 164, 145, 0.3);
+}
+
+.app-info li::before {
+    content: "✓";
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.app-info li strong {
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+/* ========================
+   CALL TO ACTION
+======================== */
+.cta-box {
+    background: linear-gradient(135deg, var(--navbar-bg) 0%, #243b55 100%);
+    color: white;
+    padding: 3rem 2.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    margin: 3.5rem 0;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #00d4c0);
+}
+
+.cta-box::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 164, 145, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cta-box h3 {
+    font-family: var(--font-main);
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+    color: white;
+    line-height: 1.3;
+}
+
+.cta-box p {
+    color: #b0c4d8;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.cta-box p strong {
+    color: #4de8d4;
+    font-weight: 700;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 0.9rem 2.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0, 164, 145, 0.45);
+    letter-spacing: 0.01em;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 164, 145, 0.5);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+}
+
+.cta-button svg {
+    flex-shrink: 0;
+}
+
+/* ========================
+   FOOTER
+======================== */
+.blog-footer {
+    background-color: var(--navbar-bg);
+    border-top: 3px solid var(--primary-color);
+    padding: 2.5rem 0;
+    text-align: center;
+    color: #7a9ab5;
+    font-size: 0.875rem;
+}
+
+.blog-footer p {
+    margin-bottom: 0.25rem;
+}
+
+.disclaimer {
+    font-size: 0.775rem;
+    margin-top: 0.5rem;
+    opacity: 0.6;
+    color: #7a9ab5;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (max-width: 768px) {
+    .post-title {
+        font-size: 1.75rem;
+    }
+
+    .blog-post {
+        padding: 2rem 0 3rem;
+    }
+
+    blockquote {
+        font-size: 1.1rem;
+        padding: 1rem 1.25rem 1rem 1.25rem;
+    }
+
+    .cta-box {
+        padding: 2rem 1.5rem;
+    }
+
+    .cta-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .app-showcase {
+        padding: 1.5rem;
+    }
+
+    .post-content h2 {
+        font-size: 1.4rem;
+    }
+}
